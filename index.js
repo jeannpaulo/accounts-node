@@ -3,6 +3,8 @@ const chalk = require('chalk')
 
 //operacoes
 const criarConta = require('./criarconta.js')
+const exibirsaldo = require('./saldo.js')
+const efetuarDeposito = require('./deposito.js')
 
 const fs = require('fs')
 console.log('Iniciamos o Accounts')
@@ -18,17 +20,18 @@ function operacao () {
             choices: ['nova conta', 'Saldo', 'Depositar', 'Sacar', 'Sair'],
         },
     ]).then((answers) => {
-        console.log(`${answers.acao}`)
         const acao = answers.acao
         if (acao === 'nova conta') {
             console.log('Vamos criar uma nova conta!')
             criarConta(operacao)
         } 
         else if (acao === 'Saldo') {
-
+            console.log('Vamos exibir o seu saldo')
+            exibirsaldo(operacao)
         } 
         else if (acao === 'Depositar') {
-
+            console.log('Deposito na conta')
+            efetuarDeposito(operacao)
         }
         else if (acao === 'Sacar') {
 

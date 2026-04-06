@@ -1,7 +1,6 @@
 const fs = require('fs')
 const chalk = require('chalk')
 const inquirer = require('inquirer')
-const index = require('./index.js')
 
 function criarConta(voltarMenu) {
     console.log(chalk.green('Defina as opções da sua conta a seguir:'))
